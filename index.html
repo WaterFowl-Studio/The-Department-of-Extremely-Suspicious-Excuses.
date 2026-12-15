@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17152d">
+  <title>The Department of Extremely Suspicious Excuses</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main id="desktop" aria-label="Department desktop">
+    <header class="desk-header">
+      <div class="brand"><span class="brand-icon">D★</span><span>DEPT. OF EXTREMELY SUSPICIOUS EXCUSES</span></div>
+      <div class="status"><span class="live-dot"></span> INTERNAL NETWORK <span id="header-clock">08:59:00</span></div>
+    </header>
+
+    <section class="desktop-icons" aria-label="Desktop applications">
+      <button class="desktop-icon" data-open="generator"><span class="icon-art pink">✦</span><span>Excuse<br>Generator</span></button>
+      <button class="desktop-icon" data-open="chat"><span class="icon-art mint">☏</span><span> Coworker<br>Chat</span></button>
+      <button class="desktop-icon" data-open="board"><span class="icon-art yellow">▤</span><span>Conspiracy<br>Board</span></button>
+      <button class="desktop-icon" data-open="error"><span class="icon-art blue">⚠</span><span>Sys. Errors</span></button>
+      <button class="desktop-icon" data-open="inbox"><span class="icon-art orange">✉</span><span>Boss's<br>Inbox</span></button>
+    </section>
+
+    <aside class="deadline-card">
+      <div class="deadline-label">THE BOSS ARRIVES IN</div>
+      <div id="countdown" class="countdown">03:00</div>
+      <div class="deadline-note">Make your story believable.<br><b>Or at least entertaining.</b></div>
+    </aside>
+
+    <div id="window-layer" aria-live="polite"></div>
+    <div id="toast" role="status"></div>
+
+    <footer class="taskbar">
+      <button id="start-button" class="start-button" aria-label="Open start menu"><span>✷</span> START</button>
+      <div id="taskbar-apps" class="taskbar-apps"></div>
+      <div class="taskbar-right"><span class="network">▰▰▱</span><span id="taskbar-clock">08:59 AM</span><button id="reset-button" title="Start a new game">↻</button></div>
+    </footer>
+    <div id="start-menu" class="start-menu hidden">
+      <div class="start-title">DEPARTMENT<br><small>Everything is probably fine.</small></div>
+      <div class="start-items">
+        <button data-open="generator">✦ Excuse Generator</button>
+        <button data-open="chat">☏ Coworker Chat</button>
+        <button data-open="board">▤ Conspiracy Board</button>
+        <button data-open="error">⚠ System Errors</button>
+        <button data-open="inbox">✉ Boss's Inbox</button>
+      </div>
+      <button class="start-new" id="start-new">↻ New Game</button>
+    </div>
+  </main>
+</body>
+</html>

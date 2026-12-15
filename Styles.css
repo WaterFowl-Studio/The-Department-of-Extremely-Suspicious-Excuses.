@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --ink: #211d38; --purple: #33264c; --pink: #ff719c; --yellow: #ffe57d;
+  --mint: #9cf0ce; --paper: #fff9e9; --muted: #77718a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #17152d; color: var(--ink); font-family: Nunito, system-ui, sans-serif; }
+button { font: inherit; color: inherit; cursor: pointer; }
+#desktop {
+  height: 100dvh; min-height: 540px; overflow: hidden; position: relative; isolation: isolate;
+  background:
+    radial-gradient(ellipse at 70% 50%, #51416b 0, transparent 37%),
+    radial-gradient(ellipse at 24% 76%, #37485c 0, transparent 34%),
+    linear-gradient(135deg,#28213d,#17152d 70%);
+}
+#desktop::before {
+  content:""; position:absolute; inset:0; opacity:.12; pointer-events:none; z-index:-1;
+  background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+.desk-header { height:48px; display:flex; align-items:center; justify-content:space-between; padding:0 20px; color:#fff; background:rgba(17,14,31,.75); border-bottom:1px solid #ffffff20; font:11px "DM Mono",monospace; letter-spacing:.08em; }
+.brand { display:flex; align-items:center; gap:10px; font-weight:bold; }
+.brand-icon { display:grid; place-items:center; width:27px;height:27px;background:var(--pink);color:#321c3b;border-radius:6px;font:900 13px Nunito; }
+.status { display:flex; align-items:center; gap:10px; color:#c5bdd9; }
+.live-dot { width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 9px var(--mint); }
+#header-clock { color:var(--yellow); }
+.desktop-icons { position:absolute; top:76px;left:18px;display:grid;gap:13px; }
+.desktop-icon { width:92px;min-height:81px;padding:7px 4px;border:1px solid transparent;background:none;color:white;display:grid;justify-items:center;gap:4px;font-size:11px;font-weight:800;text-align:center;text-shadow:0 1px 4px #000; }
+.desktop-icon:hover,.desktop-icon:focus-visible { background:#ffffff18;border-color:#ffffff40;border-radius:8px;outline:none; }
+.icon-art { height:39px;width:43px;border-radius:9px;display:grid;place-items:center;font-size:24px;color:#33264c;box-shadow:inset 0 -4px #00000018,2px 3px #00000030; }
+.pink{background:var(--pink)}.mint{background:var(--mint)}.yellow{background:var(--yellow)}.blue{background:#8fd8ff}.orange{background:#ffb76d}
+.deadline-card { position:absolute;right:25px;top:76px;width:190px;padding:13px 15px;border:1px solid #ffffff38;border-radius:10px;background:#211b36c9;color:white;box-shadow:0 8px 26px #0003; }
+.deadline-label {font:9px "DM Mono",monospace;letter-spacing:.08em;color:#c3bad3}
+.countdown {font:500 32px "DM Mono",monospace;color:var(--yellow);margin:3px 0}
+.deadline-note {font-size:11px;line-height:1.4;color:#d8d1e2}
+#window-layer { position:absolute;inset:48px 0 45px;pointer-events:none; }
+.window { position:absolute;pointer-events:auto;min-width:300px;min-height:190px;width:min(560px,calc(100vw - 24px));max-height:calc(100% - 12px);display:flex;flex-direction:column;background:var(--paper);border:2px solid #fff;border-radius:9px;box-shadow:0 12px 38px #0806159c,0 0 0 1px #29203d;overflow:hidden; }
+.window.minimized { display:none; }
+.window.maximized { inset:4px 8px 5px!important;width:auto!important;height:auto!important; }
+.window-titlebar { height:39px;flex:none;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 9px 0 13px;cursor:grab;user-select:none; }
+.window-titlebar:active{cursor:grabbing}
+.window-title {font-size:12px;font-weight:900;display:flex;gap:8px;align-items:center}
+.window-title .mini-icon{color:var(--yellow);font-size:16px}
+.window-controls{display:flex;gap:5px}
+.window-controls button{width:23px;height:22px;border:1px solid #ffffff50;border-radius:4px;background:#ffffff16;color:white;font-weight:900;line-height:1}
+.window-controls button:hover{background:var(--pink);color:var(--ink)}
+.window-content { overflow:auto;padding:16px;flex:1; }
+.resize-handle {position:absolute;right:0;bottom:0;width:18px;height:18px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 50%,#b9aebe 51%,#b9aebe 58%,transparent 59%,transparent 68%,#b9aebe 69%,#b9aebe 76%,transparent 77%);}
+.taskbar {height:45px;position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;gap:9px;padding:5px 10px;background:#171427ed;border-top:1px solid #ffffff25;z-index:20;color:white}
+.start-button {height:32px;border:1px solid #ffffff4a;border-radius:5px;background:var(--mint);color:#20203a;font-weight:900;font-size:11px;padding:0 12px}
+.start-button span{font-size:16px;margin-right:4px}
+.taskbar-apps{display:flex;gap:5px;flex:1;overflow:auto}
+.taskbar-apps button{height:30px;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#ffffff14;color:white;border:1px solid #ffffff26;border-radius:4px;font-size:10px;padding:0 9px}
+.taskbar-apps button.active{background:#ffffff30;border-color:var(--yellow)}
+.taskbar-right{display:flex;align-items:center;gap:10px;font:11px "DM Mono",monospace}
+.network{color:var(--mint)}
+#reset-button{border:0;background:none;color:#fff;font-size:19px}
+.start-menu{position:absolute;z-index:30;bottom:51px;left:10px;width:245px;padding:15px;background:#211b36;border:1px solid #ffffff50;border-radius:9px;color:white;box-shadow:0 10px 30px #0009}
+.hidden{display:none!important}
+.start-title{font-weight:900;font-size:16px;color:var(--yellow);padding:4px 5px 12px;border-bottom:1px solid #ffffff30}
+.start-title small{font-size:10px;font-weight:400;color:#d3cadf}
+.start-items{display:grid;padding:8px 0}
+.start-items button,.start-new{border:0;background:transparent;color:white;text-align:left;padding:9px;border-radius:4px;font-size:12px}
+.start-items button:hover,.start-new:hover{background:#ffffff20}
+.start-new{width:100%;border-top:1px solid #ffffff30;color:var(--pink)}
+#toast{position:absolute;z-index:40;left:50%;bottom:60px;transform:translate(-50%,12px);opacity:0;transition:.2s;background:#fff9e9;color:#29203d;padding:10px 16px;border-radius:7px;box-shadow:0 5px 20px #0006;font-size:12px;font-weight:800;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+h2,h3,p{margin-top:0}
+.eyebrow{font:10px "DM Mono",monospace;letter-spacing:.09em;color:#82788d;text-transform:uppercase}
+.lead{font-size:13px;line-height:1.55;color:#554e62}
+button.action,.action{border:0;border-radius:5px;padding:9px 13px;background:var(--purple);color:white;font-weight:900;font-size:12px}
+button.action:hover{background:#51406e}
+button.action.pink-action{background:#ff719c;color:#261b38}
+button.action.mint-action{background:#6bc9a5;color:#152b2a}
+button:disabled{opacity:.45;cursor:not-allowed}
+.generator-layout{display:grid;grid-template-columns:1fr 150px;gap:14px}
+.excuse-card{padding:17px;background:#fff;border:1px dashed #d2bfd0;border-radius:8px;min-height:116px;font-size:16px;font-weight:800;line-height:1.5}
+.excuse-card em{color:#a64170;font-style:normal}
+.detail-stack{display:grid;gap:7px}
+.detail-chip{padding:9px;background:#f1eaf2;border-radius:5px;font-size:10px;color:#64566c}
+.detail-chip b{display:block;text-transform:uppercase;font:9px "DM Mono",monospace;color:#92839a;margin-bottom:3px}
+.button-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.small-note{font-size:10px;color:#80788a;line-height:1.4;margin-top:12px}
+.chat-layout{display:grid;grid-template-columns:145px 1fr;min-height:300px;border:1px solid #e3dbe6;border-radius:7px;overflow:hidden}
+.npc-list{background:#f1ebf1;padding:7px}
+.npc-button{width:100%;text-align:left;border:0;background:none;padding:9px 7px;border-radius:5px;font-size:11px;font-weight:800}
+.npc-button.active,.npc-button:hover{background:white}
+.npc-button small{display:block;font-size:9px;color:#81758a;font-weight:600;margin-top:2px}
+.chat-main{display:flex;flex-direction:column;min-width:0}
+.chat-heading{padding:10px 12px;border-bottom:1px solid #eee;font-size:12px;font-weight:900}
+.chat-heading small{display:block;font-weight:400;color:#81758a;font-size:10px}
+.chat-log{height:210px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:9px;background:#fffdf8}
+.bubble{max-width:88%;padding:8px 10px;border-radius:9px;background:#eee8f0;font-size:11px;line-height:1.4;align-self:flex-start}
+.bubble.player{align-self:flex-end;background:#d9f5e9}
+.chat-actions{padding:9px;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid #eee}
+.chat-actions button{border:1px solid #ddd0dd;border-radius:20px;background:white;padding:6px 9px;font-size:10px}
+.chat-actions button:hover{border-color:#9d7699;background:#fbf2fa}
+.board-wrap{position:relative;min-height:360px;background-color:#d8b778;background-image:radial-gradient(#00000012 1px,transparent 1px);background-size:8px 8px;border:8px solid #9a7046;border-radius:5px;overflow:hidden}
+.board-note{position:absolute;background:#fff5a4;padding:10px 11px;width:140px;min-height:75px;box-shadow:2px 3px 5px #5b3e2460;font-size:10px;line-height:1.35;transform:rotate(-2deg);z-index:2}
+.board-note:nth-child(even){transform:rotate(2deg)}
+.board-note .pin{position:absolute;top:-5px;left:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:#c74052;box-shadow:0 1px 2px #333}
+.board-note b{display:block;font:9px "DM Mono",monospace;color:#6e4b45;margin-bottom:5px;text-transform:uppercase}
+.board-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.string-line{stroke:#d53949;stroke-width:2.6;filter:drop-shadow(1px 1px 0 #fff2)}
+.board-tools{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.board-tools select,.submit-select{padding:8px;border:1px solid #d9cedc;border-radius:5px;background:white;font:11px Nunito}
+.clue-list{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.clue-pill{border:1px solid #ddd0dd;background:#fff;border-radius:15px;padding:5px 9px;font-size:10px}
+.clue-pill.selected{background:#ffe2ea;border-color:#f17a9c}
+.empty-board{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#745b49;font-size:12px;padding:20px}
+.error-screen{padding:14px;background:#211b36;color:#e9e3f2;border-radius:6px;font:11px "DM Mono",monospace;min-height:170px}
+.error-screen .error-mark{font-size:30px;color:#ff719c}
+.error-screen b{color:var(--yellow)}
+.error-string{margin:12px 0;padding:10px;border:1px solid #ffffff30;background:#ffffff0c;line-height:1.5;color:#fff}
+.progress-meter{height:8px;background:#e6dfe7;border-radius:8px;overflow:hidden;margin:12px 0}
+.progress-meter span{height:100%;display:block;background:linear-gradient(90deg,#ff719c,#ffe57d);transition:width .3s}
+.inbox-message{padding:14px;background:#fff;border:1px solid #e8dfe7;border-radius:6px;line-height:1.55;font-size:12px}
+.inbox-message b{color:#a64170}
+.final-result{padding:15px;border-radius:8px;background:#f0e8f1;margin:10px 0}
+.glitch{animation:glitch .22s steps(2) 2}
+@keyframes glitch{0%{transform:translate(0)}30%{transform:translate(2px,-1px);filter:hue-rotate(35deg)}70%{transform:translate(-2px,1px)}100%{transform:translate(0)}}
+@media(max-width:650px){
+  .desk-header{padding:0 10px;font-size:9px}.brand{gap:6px}.brand span:last-child{max-width:205px;line-height:1.2}.status{gap:5px;font-size:8px}
+  .desktop-icons{top:65px;left:7px;grid-template-columns:repeat(2,78px);gap:5px}
+  .desktop-icon{width:76px;min-height:69px;font-size:10px}.icon-art{height:33px;width:37px}
+  .deadline-card{top:72px;right:10px;width:150px;padding:10px}.countdown{font-size:27px}.deadline-note{font-size:10px}
+  .window{min-width:0;left:8px!important;right:8px!important;width:auto!important;max-height:calc(100% - 10px)}
+  .window-content{padding:12px}
+  .generator-layout{grid-template-columns:1fr}.detail-stack{grid-template-columns:repeat(3,1fr)}.detail-chip{padding:7px 5px}
+  .chat-layout{grid-template-columns:105px 1fr}.npc-button{font-size:10px}.chat-log{height:190px}
+  .board-wrap{min-height:300px}
+  .taskbar{padding:5px 7px;gap:6px}.taskbar-right{gap:6px}.taskbar-apps button{max-width:95px}
+}
+@media(max-width:390px){.status{letter-spacing:0}.brand span:last-child{max-width:155px}.deadline-card{width:136px}.desktop-icons{grid-template-columns:repeat(2,70px)}}
